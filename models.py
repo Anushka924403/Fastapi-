@@ -2,12 +2,11 @@ from sqlalchemy import Column, Integer, String, Float
 from database import Base
 
 
-# Create Student table
+# Student Table
 class Student(Base):
 
     __tablename__ = "students"
 
-    # Define table columns
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String(100))
     age = Column(Integer)
@@ -18,3 +17,16 @@ class Student(Base):
     phone = Column(String(15))
     gender = Column(String(20))
     address = Column(String(200))
+
+
+# User Registration Table
+class User(Base):
+
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, index=True)
+    username = Column(String(100), unique=True, nullable=False)
+    gmail = Column(String(150), unique=True, nullable=False)
+    gender = Column(String(20), nullable=False)
+    password = Column(String(255), nullable=False)
+    
