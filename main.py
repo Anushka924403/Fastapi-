@@ -306,16 +306,17 @@ def add_student(
 ):
 
     new_student = models.Student(
-        name=student.name,
-        age=student.age,
-        course=student.course,
-        city=student.city,
-        marks=student.marks,
-        email=student.email,
-        phone=student.phone,
-        gender=student.gender,
-        address=student.address
-    )
+    name=student.name,
+    age=student.age,
+    course=student.course,
+    city=student.city,
+    marks=student.marks,
+    email=student.email,
+    phone=student.phone,
+    gender=student.gender,
+    address=student.address,
+    user_id=current_user.id
+)
 
     db.add(new_student)
     db.commit()
@@ -373,7 +374,8 @@ def update_student(
 ):
 
     existing_student = db.query(models.Student).filter(
-        models.Student.id == student_id
+    models.Student.id == student_id,
+    models.Student.user_id == current_user.id
     ).first()
 
     if existing_student is None:
@@ -408,7 +410,8 @@ def delete_student(
 ):
 
     student = db.query(models.Student).filter(
-        models.Student.id == student_id
+    models.Student.id == student_id,
+    models.Student.user_id == current_user.id
     ).first()
 
     if student is None:
@@ -468,17 +471,18 @@ def upload_excel(
         for row in records:
 
             student = models.Student(
-                name=row["name"],
-                age=int(row["age"]),
-                course=row["course"],
-                city=row["city"],
-                marks=float(row["marks"]),
-                email=row["email"],
-                phone=str(row["phone"]),
-                gender=row["gender"],
-                address=row["address"]
-            )
-
+            name=row["name"],
+            age=int(row["age"]),
+            course=row["course"],
+            city=row["city"],
+            marks=float(row["marks"]),
+            email=row["email"],
+            phone=str(row["phone"]),
+            gender=row["gender"],
+            address=row["address"],
+            user_id=current_user.id
+          )
+            
             db.add(student)
 
         db.commit()

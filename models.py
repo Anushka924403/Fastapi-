@@ -1,4 +1,5 @@
-from sqlalchemy import Column, Integer, String, Float
+from sqlalchemy import Column, Integer, String, Float, ForeignKey
+from sqlalchemy.orm import relationship
 from database import Base
 
 
@@ -18,6 +19,12 @@ class Student(Base):
     gender = Column(String(20))
     address = Column(String(200))
 
+    # Foreign Key: Identifies the owner of each student record
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=True)
+
+    # Relationship with User table
+    owner = relationship("User", back_populates="students")
+
 
 # User Registration Table
 class User(Base):
@@ -29,4 +36,6 @@ class User(Base):
     gmail = Column(String(150), unique=True, nullable=False)
     gender = Column(String(20), nullable=False)
     password = Column(String(255), nullable=False)
-    
+
+    # One user can have multiple student records
+    students = relationship("Student", back_populates="owner")
